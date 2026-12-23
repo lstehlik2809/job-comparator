@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare job offers · Luděk Stehlík</title>
+  <meta name="description" content="Compare expected job satisfaction across up to ten job offers using nine factors and your own estimates of uncertainty.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true" fill="#08786c">
+      <circle cx="4" cy="21" r="3"/><circle cx="12" cy="12" r="4"/><circle cx="11" cy="27" r="2"/><circle cx="20" cy="21" r="5"/><circle cx="23" cy="5" r="3"/><circle cx="31" cy="14" r="3" fill="#c65327"/>
+    </svg>
+    <span>People Analytics</span><span class="by">Luděk Stehlík</span>
+  </div>
+  <nav><button id="help">How it works</button><a href="https://blog-about-people-analytics.netlify.app/posts/2023-06-28-job-comparator/" target="_blank" rel="noopener">Read the post ↗</a></nav>
+</header>
+<main>
+<h1>Which job would you enjoy most?</h1>
+<p class="lead">Compare up to <strong>10 job offers</strong>. Give more weight to what matters to you and use wider ranges when you know less.</p>
+<div class="layout">
+<section id="editor">
+  <div class="row"><h2>Your offers</h2><button id="demo">Try an example</button><button id="reset">Reset</button></div>
+  <div class="fields">
+    <label>Jobs<select id="count"></select></label>
+    <label>Edit job<select id="selected"></select></label>
+    <label>Job name<input type="text" id="name" autocomplete="off"></label>
+  </div>
+  <p>Weights apply to all jobs. Set a weight to 0 to skip a factor. For each job, estimate how satisfied you’d be from 0 to 100.</p>
+  <div class="grid labels"><span>Factor</span><span>Weight · 0–5</span><span>Satisfaction · 0–100</span></div>
+  <div id="factors"></div>
+  <div class="row actions"><button id="run">Run comparison →</button><button id="next"></button></div>
+  <p id="warning" role="alert"></p>
+</section>
+<section id="results" tabindex="-1">
+  <div class="row"><h2>Estimated job satisfaction</h2><span id="example" hidden>Example</span></div>
+  <p id="status" role="status"></p>
+  <div id="plot"></div>
+  <div id="explain">
+    <p class="axis">Job satisfaction (0–100)</p>
+    <p>Dashed lines mark the three quartiles. The shaded center covers the middle 50% of simulated scores.</p>
+    <table><thead><tr><th>Job</th><th>Median</th><th>Middle 50%</th><th>Mean</th><th>SD</th></tr></thead><tbody></tbody></table>
+    <p id="note"></p>
+  </div>
+  <button id="back">← Edit offers</button>
+</section>
+</div>
+</main>
+<footer><span>Your entries stay in this tab and disappear when you reload.</span>
+<div class="row"><a href="https://www.linkedin.com/in/ludekstehlik/">LinkedIn</a><a href="https://github.com/lstehlik2809/job-comparator">GitHub</a><a href="https://blog-about-people-analytics.netlify.app/">Blog</a></div></footer>
+<dialog aria-labelledby="about">
+  <form method="dialog"><button>Close ×</button></form>
+  <h2 id="about">How it works</h2>
+  <p>I put this tool together during my own job search. I wanted to combine what I’d learned from job ads, interviews, sample tasks and employee reviews, including the things I was still unsure about.</p>
+  <p>Choose the number of offers, name each job and switch between them with <b>Edit job</b>. Use the sliders or type in the endpoints. If the team has told you exactly how often they work late, for instance, you might feel comfortable narrowing your range for work-life balance. A wide range can suggest a question for your next interview.</p>
+  <p><strong>The decision is yours.</strong> These estimates reflect your assumptions. If the curves overlap, try changing a weight or getting more information before you decide.</p>
+  <h3>From ranges to scores</h3>
+  <p>Each range represents roughly the central 98% of a normal distribution. Its midpoint is the mean and its width divided by 4.652 is the standard deviation (SD). Precision is the reciprocal of the variance. Even the full 0–100 range contributes information. Set the weight to zero to leave a factor out entirely.</p>
+  <p>The job’s mean is the average of the midpoints weighted by precision times personal weight. Its variance is one divided by the sum of the included precisions. Increasing a positive weight changes the relative influence on the mean only. A single fixed value determines the score exactly. Multiple fixed values are averaged using their weights.</p>
+  <p>Each run draws 10,000 normal scores per job. Scores can extend beyond 0 and 100. The curves show smoothed distributions, ordered by simulated median, with a common horizontal scale. A vertical line represents a fixed score. The table shows simulated quartiles and the model mean and SD. Small differences between runs are expected.</p>
+  <h3>Nine factors and the research behind them</h3>
+  <p>How much each factor matters will depend on your needs, values and circumstances.</p>
+<details><summary>Compensation</summary><p>The offered compensation is a fundamental consideration for most job seekers. However, the relative importance of compensation can depend on the individual's current financial situation, career stage, and other factors. <a href="https://www.sciencedirect.com/science/article/abs/pii/S0001879110000722" target="_blank" rel="noopener">Judge, T. A., Piccolo, R. F., Podsakoff, N. P., Shaw, J. C., & Rich, B. L. (2010). The relationship between pay and job satisfaction: A meta-analysis of the literature. Journal of Vocational Behavior, 77(2), 157-167</a>.</p></details>
+<details><summary>Job Security</summary><p>The perceived level of job security can be a significant factor, particularly in uncertain economic times. <a href="https://www.researchgate.net/publication/11233704_No_Security_A_Meta-Analysis_and_Review_of_Job_Insecurity_and_Its_Consequences" target="_blank" rel="noopener">Sverke, M., Hellgren, J., & Näswall, K. (2002). No security: a meta-analysis and review of job insecurity and its consequences. Journal of Occupational Health Psychology, 7(3), 242</a>.</p></details>
+<details><summary>Work-Life Balance</summary><p>Potential employees often consider the impact a job will have on their personal life, including the job's hours, flexibility, and location. <a href="https://www.researchgate.net/publication/265254448_Outcomes_of_Work-Life_Balance_on_Job_Satisfaction_Life_Satisfaction_and_Mental_Health_A_Study_across_Seven_Cultures" target="_blank" rel="noopener">Haar, J. M., Russo, M., Suñe, A., & Ollier-Malaterre, A. (2014). Outcomes of work–life balance on job satisfaction, life satisfaction and mental health: A study across seven cultures. Journal of Vocational Behavior, 85(3), 361-373</a>.  </p></details>
+<details><summary>Career Progression</summary><p>Job seekers frequently consider opportunities for career development and advancement when deciding whether to accept a new job. <a href="https://www.sciencedirect.com/science/article/abs/pii/S0001879110000850" target="_blank" rel="noopener">Weng, Q., McElroy, J. C., Morrow, P. C., & Liu, R. (2010). The relationship between career growth and organizational commitment. Journal of Vocational Behavior, 77(3), 391–400</a>.  </p></details>
+<details><summary>Organizational Culture</summary><p>The culture and values of an organization can significantly impact a job seeker's decision. People tend to be attracted to organizations whose values align with their own. <a href="https://psycnet.apa.org/record/1993-03719-001" target="_blank" rel="noopener">Chatman, J. A. (1991). Matching people and organizations: Selection and socialization in public accounting firms. Administrative Science Quarterly, 459-484</a>. </p></details>
+<details><summary>Job Content</summary><p>The nature of the job itself, including its tasks, autonomy, and the skills it utilizes, can be a major factor for job seekers. <a href="http://m.timothy-judge.com/documents/Jobattitudes.pdf" target="_blank" rel="noopener">Judge, T. A., & Kammeyer-Mueller, J. D. (2012). Job attitudes. Annual Review of Psychology, 63, 341-367</a>.</p></details>
+<details><summary>Benefits</summary><p>Beyond salary, additional benefits such as health insurance, retirement plans, and paid time off are significant considerations for many job seekers. <a href="https://journals.aom.org/doi/10.5465/AMBPP.2021.11445abstract" target="_blank" rel="noopener">Hong, Y. H., Ford, M. T., & Jong, J. (2021). Employee Benefit: A Meta-analysis of Relationships with Work Attitudes. Academy of Management Proceedings, 2021(1), 1144.</a>. </p></details>
+<details><summary>Relationships with Supervisors</summary><p>The quality of the supervisor-employee relationship can significantly affect job satisfaction. Employees who feel their supervisor is supportive, fair, and respectful tend to report higher levels of job satisfaction. <a href="https://www.researchgate.net/publication/48512613_The_Contribution_of_Supervisor_Behaviour_to_Employee_Psychological_Well-Being" target="_blank" rel="noopener">Gilbreath, B., & Benson, P. G. (2004). The contribution of supervisor behavior to employee psychological well-being. Work & Stress, 18(3), 255-266</a>. </p></details>
+<details><summary>Relationships with Colleagues</summary><p>Positive relationships with coworkers can enhance job satisfaction. Colleagues can provide support, help in problem-solving, and contribute to a positive work environment. <a href="https://www.researchgate.net/publication/23274139_Do_Peers_Make_the_Place_Conceptual_Synthesis_and_Meta-Analysis_of_Co-Workers_Effects_on_Perceptions_Attitudes_OCBs_and_Performance" target="_blank" rel="noopener">Chiaburu, D. S., & Harrison, D. A. (2008). Do peers make the place? Conceptual synthesis and meta-analysis of coworker effects on perceptions, attitudes, OCBs, and performance. Journal of Applied Psychology, 93(5), 1082-1103</a>. </p></details>
+</dialog>
+</body>
+</html>

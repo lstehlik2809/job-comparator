@@ -1,14 +1,16 @@
 "use strict";
 
-// Weighted average of the range midpoints. Ranges are treated as independent,
-// so they set the uncertainty of the score and never a factor's influence on it.
+// Each factor starts from the same neutral prior, a 0–100 range around 50, and is
+// updated with the user's range by precision (normal-normal model). The posteriors
+// are treated as independent and averaged with the personal weights.
 function estimate(ranges, weights) {
   let total = 0, sum = 0, squares = 0;
   ranges.forEach(([low, high], i) => {
-    const w = weights[i];
+    const w = weights[i], width = high - low;
+    const evidence = 1 / (1 + (width / 100) ** 2); // share of the posterior mean from the range
     total += w;
-    sum += w * (low + high) / 2;
-    squares += (w * (high - low) / 4.652) ** 2;
+    sum += w * (50 + evidence * ((low + high) / 2 - 50));
+    squares += evidence * (w * width / 4.652) ** 2;
   });
   return total ? { mean: sum / total, variance: squares / total ** 2 } : null;
 }

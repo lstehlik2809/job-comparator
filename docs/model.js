@@ -1,23 +1,16 @@
 "use strict";
 
+// Weighted average of the range midpoints. Ranges are treated as independent,
+// so they set the uncertainty of the score and never a factor's influence on it.
 function estimate(ranges, weights) {
-  let total = 0, weighted = 0, precision = 0, fixed = 0, fixedWeight = 0;
+  let total = 0, sum = 0, squares = 0;
   ranges.forEach(([low, high], i) => {
     const w = weights[i];
-    if (!w) return;
-    if (low === high) {
-      fixed += low * w;
-      fixedWeight += w;
-      return;
-    }
-    const p = (4.652 / (high - low)) ** 2;
-    precision += p;
-    weighted += p * w;
-    total += (low + high) / 2 * p * w;
+    total += w;
+    sum += w * (low + high) / 2;
+    squares += (w * (high - low) / 4.652) ** 2;
   });
-  // Common limiting width for point inputs avoids Infinity / Infinity.
-  if (fixedWeight) return { mean: fixed / fixedWeight, variance: 0 };
-  return precision ? { mean: total / weighted, variance: 1 / precision } : null;
+  return total ? { mean: sum / total, variance: squares / total ** 2 } : null;
 }
 
 function simulate({ mean, variance }) {

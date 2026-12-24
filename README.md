@@ -8,8 +8,10 @@ Open `docs/index.html` directly or serve the `docs` folder. There are no build s
 
 ## Model
 
-A range from L to H gives a midpoint of (L + H) / 2 and a standard deviation of (H − L) / (2 × 2.326). Precision is the reciprocal of variance. The overall mean uses the product of precision and personal weight. The overall variance is the reciprocal of the sum of precisions over positive-weight factors. A zero weight excludes the factor. At least one weight must be positive.
+A range from L to H gives a midpoint of (L + H) / 2 and a standard deviation of (H − L) / (2 × 2.326). The overall mean is the average of the midpoints weighted by the personal weights. The factors are treated as independent, so the overall variance is the sum of squared products of weight and standard deviation divided by the squared sum of the weights. A range therefore sets the uncertainty of a score and never a factor's influence on it. A zero weight excludes the factor. At least one weight must be positive.
 
-An exact value represents a point mass. If several active ranges have zero width, the app uses their weighted average as the common-width limit. Each run generates 10,000 untruncated normal scores per job. The curves use Gaussian kernel smoothing, scaled to equal peak height. Dashed lines show the simulated quartiles. The table also gives the analytical mean and standard deviation.
+Until December 2026 the app, like the original Shiny version, also weighted factors by precision. A single narrow range could then outweigh all the others. Scores from the two versions are not comparable.
+
+An exact value represents a point mass. The overall score is exact only when every included factor has an exact value. Each run generates 10,000 untruncated normal scores per job. The curves use Gaussian kernel smoothing, scaled to equal peak height. Dashed lines show the simulated quartiles. The table also gives the analytical mean and standard deviation.
 
 Treat the estimates as a way to explore your assumptions and decide what to ask in an interview.

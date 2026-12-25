@@ -154,10 +154,10 @@ function draw() {
     const marks = r.quartiles.map(q => `<path d="M${x(q)} 0V100" vector-effect="non-scaling-stroke"/>`).join("");
     graph.innerHTML = `<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
       <defs><clipPath id="shade${i}"><rect x="${a}" width="${b-a}" height="100"/></clipPath></defs>
-      ${r.sd ? `<polygon points="${path}" fill="#b9dfdc"/>
-      <polygon points="${path}" clip-path="url(#shade${i})" fill="#55b5a9"/>
-      <polyline points="${path}" fill="none" stroke="#076b62" stroke-width="2" vector-effect="non-scaling-stroke"/>` : ""}
-      <g stroke="#132a37" stroke-width="${r.sd ? 1.4 : 3}" stroke-dasharray="${r.sd ? '4 3' : 'none'}">${marks}</g></svg>`;
+      ${r.sd ? `<polygon points="${path}" fill="#c8e1eb"/>
+      <polygon points="${path}" clip-path="url(#shade${i})" fill="#81b3c5"/>
+      <polyline points="${path}" fill="none" stroke="#155d73" stroke-width="2" vector-effect="non-scaling-stroke"/>` : ""}
+      <g stroke="#182f3b" stroke-width="${r.sd ? 1.4 : 3}" stroke-dasharray="${r.sd ? '4 3' : 'none'}">${marks}</g></svg>`;
     plot.append(title,graph);
   }
   plot.append(axis);
